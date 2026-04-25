@@ -1,0 +1,46 @@
+services:
+  jenkins-pr-gate:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-pr-gate
+    ports:
+      - "9091:8080"
+      - "50001:50000"
+    volumes:
+      - jenkins_pr_gate:/var/jenkins_home
+    restart: unless-stopped
+
+  jenkins-emulator:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-emulator
+    ports:
+      - "9092:8080"
+      - "50002:50000"
+    volumes:
+      - jenkins_emulator:/var/jenkins_home
+    restart: unless-stopped
+
+  jenkins-integration-emulator:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-integration-emulator
+    ports:
+      - "9093:8080"
+      - "50003:50000"
+    volumes:
+      - jenkins_integration_emulator:/var/jenkins_home
+    restart: unless-stopped
+
+  jenkins-hw-integration:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-hw-integration
+    ports:
+      - "9094:8080"
+      - "50004:50000"
+    volumes:
+      - jenkins_hw_integration:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  jenkins_pr_gate:
+  jenkins_emulator:
+  jenkins_integration_emulator:
+  jenkins_hw_integration:
